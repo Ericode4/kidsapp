@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ info.name }} | KidsApp{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Home</a>
+<h1>{{ info.name }}</h1>
+<p>{{ info.description }}</p>
+<div class="grid">
+  {% for item in items %}
+  <a class="card {{ category }}" href="{{ url_for('lesson', category=category, position=item.position) }}">
+    <h2>{{ item.title }}</h2><p>{{ item.prompt }}</p>
+  </a>
+  {% else %}
+  <p>No lessons yet. Run the content initializer to add the starter lessons.</p>
+  {% endfor %}
+</div>
+{% endblock %}

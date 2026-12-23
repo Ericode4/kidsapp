@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | KidsApp{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('category_page', category=category) }}">← {{ info.name }}</a>
+<article class="lesson {{ category }}">
+  <h1>{{ item.title }}</h1>
+  <p class="prompt">{{ item.prompt }}</p>
+  <p class="body">{{ item.body }}</p>
+</article>
+{% if next_item %}
+<a class="next" href="{{ url_for('lesson', category=category, position=next_item.position) }}">Next lesson →</a>
+{% else %}
+<a class="next" href="{{ url_for('category_page', category=category) }}">Back to {{ info.name }}</a>
+{% endif %}
+{% endblock %}

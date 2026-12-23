@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome">
+  <h1>What will you learn today?</h1>
+  <p>Pick an activity and explore at your own pace.</p>
+</section>
+<div class="grid">
+  {% for key, info in categories.items() %}
+  <a class="card {{ key }}" href="{{ url_for('category_page', category=key) }}">
+    <span class="icon" aria-hidden="true">{{ info.icon }}</span>
+    <h2>{{ info.name }}</h2><p>{{ info.description }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
