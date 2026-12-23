@@ -3,11 +3,13 @@
 {% block content %}
 <a class="back" href="{{ url_for('home') }}">← Home</a>
 <h1>{{ info.name }}</h1>
-<p>{{ info.description }}</p>
-<div class="grid">
+<p>{{ info.description }} Choose a lesson to play.</p>
+<div class="grid lesson-grid">
   {% for item in items %}
   <a class="card {{ category }}" href="{{ url_for('lesson', category=category, position=item.position) }}">
+    <span class="tile-icon" aria-hidden="true">{% if category == 'stories' %}📖{% else %}{{ item.title }}{% endif %}</span>
     <h2>{{ item.title }}</h2><p>{{ item.prompt }}</p>
+    <span class="card-action">Play →</span>
   </a>
   {% else %}
   <p>No lessons yet. Run the content initializer to add the starter lessons.</p>

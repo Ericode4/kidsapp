@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}KidsApp{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
 </head>
 <body>
-  <header class="header"><a href="{{ url_for('home') }}">KidsApp</a><span>Learn &amp; play</span></header>
+  <header class="header">
+    <a class="brand" href="{{ url_for('home') }}"><span aria-hidden="true">🧸</span> KidsApp</a>
+    <span class="tagline">Learn &amp; play</span>
+    <span class="score" aria-label="Completed lessons"><span aria-hidden="true">⭐</span> <span id="star-count">0</span> stars</span>
+  </header>
   <main>{% block content %}{% endblock %}</main>
-  <footer>Made for little learners</footer>
+  <footer>Made for little learners <span aria-hidden="true">♥</span></footer>
 </body>
 </html>

@@ -4,6 +4,7 @@ import click
 from flask import Flask, abort, render_template
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import UniqueConstraint
+from sqlalchemy.pool import NullPool
 
 db = SQLAlchemy()
 
@@ -26,10 +27,19 @@ CATEGORIES = {
 
 
 def create_app():
-    app = Flask(__name__)
-    app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
-        "DATABASE_URL", "postgresql+psycopg://kidsapp:kidsapp@localhost:5432/kidsapp"
-    )
+    app = Flask(__name__, static_folder="../public/static", static_url_path="/static")
+    database_url = os.environ.get("DATABASE_URL")
+    if not database_url:
+        if os.environ.get("VERCEL"):
+            raise RuntimeError("Set DATABASE_URL in the Vercel project settings.")
+        database_url = "postgresql+psycopg://kidsapp:kidsapp@localhost:5432/kidsapp"
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url[len("postgres://"):]
+    if database_url.startswith("postgresql://"):
+        database_url = "postgresql+psycopg://" + database_url[len("postgresql://"):]
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+    if os.environ.get("VERCEL"):
+        app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"poolclass": NullPool}
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)
 

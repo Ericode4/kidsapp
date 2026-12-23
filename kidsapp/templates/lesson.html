@@ -2,14 +2,25 @@
 {% block title %}{{ item.title }} | KidsApp{% endblock %}
 {% block content %}
 <a class="back" href="{{ url_for('category_page', category=category) }}">← {{ info.name }}</a>
-<article class="lesson {{ category }}">
+<article class="lesson {{ category }}" data-lesson="{{ category }}-{{ item.position }}" data-category="{{ category }}" data-position="{{ item.position }}" data-prompt="{{ item.prompt }}">
+  <div class="lesson-art" id="lesson-art" aria-hidden="true"></div>
   <h1>{{ item.title }}</h1>
   <p class="prompt">{{ item.prompt }}</p>
   <p class="body">{{ item.body }}</p>
+  <button type="button" class="play-button" id="read-aloud">🔊 Read aloud</button>
 </article>
-{% if next_item %}
-<a class="next" href="{{ url_for('lesson', category=category, position=next_item.position) }}">Next lesson →</a>
-{% else %}
-<a class="next" href="{{ url_for('category_page', category=category) }}">Back to {{ info.name }}</a>
-{% endif %}
+<section class="challenge" aria-labelledby="challenge-title">
+  <h2 id="challenge-title">🎈 Your challenge</h2>
+  <p id="challenge-question"></p>
+  <div id="challenge-options" class="options"></div>
+  <p id="feedback" role="status" aria-live="polite"></p>
+</section>
+<div class="lesson-actions">
+  <button type="button" class="play-button" id="complete-lesson">⭐ Finish lesson</button>
+  {% if next_item %}
+  <a class="next" href="{{ url_for('lesson', category=category, position=next_item.position) }}">Next lesson →</a>
+  {% else %}
+  <a class="next" href="{{ url_for('category_page', category=category) }}">Back to {{ info.name }}</a>
+  {% endif %}
+</div>
 {% endblock %}
